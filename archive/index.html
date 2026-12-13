@@ -163,7 +163,8 @@ const visual=$('#dialog-visual');
 function projectPhoto(image){
  const photo=document.createElement('img');
  photo.className='actual-project-photo';
- photo.src=new URL('..'+image.src,location.href).href;
+ const base=new URL('../',location.href);
+ photo.src=new URL(image.src.startsWith(base.pathname)?image.src:image.src.slice(1),base).href;
  photo.alt=image.alt;
  return photo;
 }
