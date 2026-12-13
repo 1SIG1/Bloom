@@ -110,7 +110,7 @@ async function transition(action=()=>{},label='JW PORTFOLIO'){
 document.addEventListener('click',e=>{
  const target=e.target.closest('button,a');if(!target||target.disabled||replaying||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  if(target.closest('.header-tools,[data-native-actions]'))return;
- if(target.matches('a[href^="#"]:not([target]):not([download]), #prev-work, #next-work, button[data-go]'))return;
+ if(target.matches('a[href^="#"]:not([target]):not([download]), #prev-work, #next-work, #close-dialog, button[data-go]'))return;
  e.preventDefault();e.stopImmediatePropagation();
  if(transitioning)return;
  const label=target.dataset.open!==undefined?names[+target.dataset.open]:(target.getAttribute('aria-label')||target.textContent.trim()).slice(0,55);
