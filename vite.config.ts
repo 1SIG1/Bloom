@@ -39,7 +39,7 @@ export default defineConfig(()=>{
         const title=escapeMarkup(project.title+' | BLOOM')
         const description=escapeMarkup(project.description)
         const projectHtml=html
-          .replace(/<meta name="google-site-verification"[^>]*>/, '')
+          .replace(/<meta name="google-site-verification"[^>]*>/g, '')
           .replace(/<script type="application\/ld\+json" id="bloom-website">[\s\S]*?<\/script>/, '')
           .replace(/<title>[^<]*<\/title>/, () => '<title>'+title+'</title>')
           .replace(/(<link rel="canonical" href=")[^"]*/, (_, prefix) => prefix+url)
