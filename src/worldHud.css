@@ -1,0 +1,146 @@
+.world .explorer-goal,
+.world .explorer-menu-key,
+.world .explorer-prompt,
+.world .world-model-loading {
+  position: absolute;
+  z-index: 1;
+  color: #fffdf2;
+  background: #202e26ed;
+  border: 0;
+  border-radius: 6px;
+}
+.world .explorer-goal {
+  display: grid;
+  gap: 5px;
+  top: clamp(12px,3vw,30px);
+  left: clamp(12px,3vw,36px);
+  max-width: min(430px,calc(100% - 126px));
+  padding: 11px 15px;
+  border-inline-start: 3px solid #d6e8a8;
+}
+.explorer-goal span { color: #d6e8a8; font-size: .75rem; }
+.explorer-goal strong { font-size: clamp(.82rem,2vw,1rem); line-height: 1.4; }
+.world .explorer-minimap {
+  position: absolute;
+  z-index: 1;
+  right: clamp(12px,3vw,36px);
+  top: clamp(12px,3vw,30px);
+  display: grid;
+  width: clamp(76px,10vw,116px);
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #e8ead8;
+  border-radius: 50%;
+  background: #40554a;
+  color: #fffdf2;
+}
+.world .explorer-minimap canvas { position: static; width: 100%; height: 100%; pointer-events: none; }
+.explorer-minimap span { position: absolute; inset: 5px 0 auto; font: 700 .65rem system-ui; }
+.world .explorer-menu-key { left: clamp(12px,3vw,36px); bottom: 22px; padding: 8px 12px; }
+.world .explorer-prompt { left: 50%; bottom: 11%; transform: translateX(-50%); max-width: 82%; padding: 10px 17px; }
+.world-debug { position: absolute; z-index: 2; right: 16px; bottom: 12px; margin: 0; padding: 8px; color: #fffdf2; background: #202e26ed; pointer-events: none; }
+.robot-board { border-spacing: 3px; margin-block: 10px; text-align: center; }
+.robot-board td { min-width: 3rem; border: 1px solid #bdc9b0; padding: 5px; }
+.robot-board td[data-visited="true"] { background: #d2e6c8; }
+.world[data-world-state="exploration"] .notice {
+  inset: auto auto calc(11% + 50px) 50%;
+  max-width: 82%;
+  transform: translateX(-50%);
+}
+.world .world-model-loading { left: 50%; bottom: 12%; transform: translateX(-50%); padding: 10px 16px; }
+.world kbd { margin-inline-end: 4px; font: 600 .76em system-ui; }
+.world .explorer-menu-key kbd,
+.world .explorer-prompt kbd { color: #d6e8a8; }
+.world .explorer-panel {
+  --panel-edge: #d7ddca;
+  box-sizing: border-box;
+  width: min(610px,calc(100vw - 28px));
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: calc(100dvh - 28px);
+  transform: none;
+  padding: 0;
+  color: #26372b;
+  background: #f6f6eb;
+  border: 1px solid var(--panel-edge);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.world .explorer-panel::backdrop { background: #18271f79; }
+.world .explorer-menu { width: min(860px,calc(100vw - 28px)); }
+.explorer-panel-content { padding: clamp(16px,3vw,32px); }
+.explorer-panel-content h2 { margin: 0 32px 16px 0; font-size: clamp(1.35rem,3vw,2rem); }
+.explorer-menu-nav {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 12px 49px 12px 14px;
+  background: #e8eddd;
+  border-bottom: 1px solid var(--panel-edge);
+}
+.world .explorer-panel button {
+  border: 1px solid var(--panel-edge);
+  border-radius: 5px;
+  margin: 3px;
+  padding: 7px 10px;
+}
+.world .explorer-panel button:hover,
+.world .explorer-panel button:focus-visible { background: #e4ebd7; }
+.world .explorer-menu-nav button { margin: 0; border-color: transparent; font-size: .85rem; }
+.world .explorer-menu-nav button[aria-current="page"] { background: #334b38; color: #fffdf2; }
+.world .explorer-panel .dialog-close { position: absolute; top: 10px; right: 12px; padding: 0; }
+.world .explorer-panel .explorer-resume { margin: 18px 0 0; }
+.world .explorer-dialogue {
+  inset: auto 0 clamp(12px,6vh,58px);
+  width: min(720px,calc(100vw - 28px));
+}
+.world .explorer-dialogue::backdrop { background: #18271f30; }
+.world .explorer-dialogue h2 { margin-bottom: 6px; }
+.explorer-dialogue p { line-height: 1.55; }
+.explorer-settings-links { margin-top: 15px; border-top: 1px solid var(--panel-edge); padding-top: 12px; }
+.world .explorer-panel .map-board { background: #e5ead9; aspect-ratio: 2.45; }
+.world .map-board .district-map-routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.world .explorer-panel .map-stop { position: absolute; padding: 3px 6px; }
+.world .lab-experiment { display: grid; gap: 15px; }
+.world .lab-result { display: grid; gap: 8px; min-height: 78px; padding: 14px; background: #e8eddd; border-radius: 6px; }
+.world .lab-result output { font: .97rem monospace; overflow-wrap: anywhere; }
+.world .lab-result p { margin: 0; }
+.world .lab-experiment textarea { display: block; box-sizing: border-box; width: 100%; min-height: 78px; margin-top: 5px; }
+.quest-current { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #e8eddd; padding: 13px; }
+.explorer-panel [data-quest-state="locked"] { color: #52604f; }
+.signal-circuit {
+  display: grid;
+  grid-template-columns: auto 50px 50px auto;
+  grid-template-rows: repeat(2,50px);
+  justify-content: center;
+  align-items: center;
+  column-gap: 2px;
+  margin: 14px 0;
+  color: #405a43;
+  font-size: .79rem;
+}
+.signal-sender { grid-area: 2 / 1; margin-right: 6px; }
+.signal-receiver { grid-area: 1 / 4; margin-left: 6px; }
+.world .explorer-panel .signal-relay {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #657363;
+  background: #e8eddd;
+}
+.world .explorer-panel .signal-relay[data-powered="true"] { color: #2a6a42; background: #d2e6c8; }
+.signal-port,.signal-contact { position: absolute; background: currentColor; }
+.signal-contact { inset: 50% auto auto 50%; width: 10px; height: 10px; transform: translate(-50%,-50%); border-radius: 50%; }
+.signal-port[data-direction="0"] { inset: 0 auto 50% calc(50% - 2px); width: 4px; }
+.signal-port[data-direction="1"] { inset: calc(50% - 2px) 0 auto 50%; height: 4px; }
+.signal-port[data-direction="2"] { inset: 50% auto 0 calc(50% - 2px); width: 4px; }
+.signal-port[data-direction="3"] { inset: calc(50% - 2px) 50% auto 0; height: 4px; }
+@media (max-width: 550px) {
+  .explorer-menu-nav { gap: 2px; }
+  .world .explorer-menu-nav button { padding: 5px 7px; }
+}

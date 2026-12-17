@@ -1,0 +1,16 @@
+node_modules/
+dist/
+
+.vite/
+.cache/
+.playwright-cli/
+output/playwright/
+*.log
+*.bak
+*.backup
+*.zip
+*.tar.gz
+.env
+.env.*
+!.env.example
+.spring-*.js
